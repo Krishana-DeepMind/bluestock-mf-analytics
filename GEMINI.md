@@ -25,4 +25,7 @@ Mutual fund analytics internship project with structured raw/processed data, SQL
   - Created and executed `notebooks/Performance_Analytics.ipynb` via `jupyter nbconvert --execute` with all outputs rendered.
   - Computed daily returns (noting expected 0-return forward-filled weekend/holiday days), 1Y/3Y/5Y CAGRs (flagging 5Y as `N/A (<5Y: 4.40Y)`), Sharpe & Sortino ratios (`Rf = 6.5%`), OLS Alpha & Beta vs. `NIFTY100`, Maximum Drawdown with peak/trough dates, and a 0–100 Composite Fund Scorecard across all 40 schemes.
   - Exported `data/processed/alpha_beta.csv` (40 x 13), `data/processed/fund_scorecard.csv` (40 x 27), and `reports/benchmark_comparison_3yr.png` (top 5 funds vs. `NIFTY50` and `NIFTY100`, plus annualized tracking error).
+- **Day 4 (2026-12-30):**
+  - Created and executed `notebooks/EDA_Analysis.ipynb` via `jupyter nbconvert --execute` with all interactive Plotly figures, Matplotlib/Seaborn charts, and 10 data-backed key EDA findings rendered.
+  - Exported 16 high-resolution PNG charts to `reports/eda_charts/` covering NAV trends (2023 bull run & 2024 correction), AMC AUM growth (highlighting SBI Mutual Fund at ₹12.50L Cr), monthly SIP inflows (peak ₹31,002 Cr in Dec 2025), category inflow heatmap, investor demographics (age, SIP ticket box plot, gender), state & T30/B30 geography, industry folio growth (13.26 Cr to 26.12 Cr), 10-fund return correlation matrix, equity sector donut, transaction mix, expense ratio by plan/category, 3Y risk-return scatter, and top 10 equity holdings.
 
