@@ -15,4 +15,10 @@ Mutual fund analytics internship project with structured raw/processed data, SQL
   - Created and ran `data_ingestion.py` (excluding `live_nav_*.csv` and stripping timestamp/UUID prefixes) to profile all 10 core internship CSVs (`01_fund_master` through `10_benchmark_indices`), explore `fund_master` (10 fund houses, 2 categories, 12 sub-categories, 5 risk grades, 40 6-digit AMFI codes), and validate AMFI codes against `nav_history` (40/40 matched, 0 missing, 0 extra).
   - Updated `reports/data_quality_summary.md` with full profiling results for all 10 core datasets, AMFI validation results, live NAV fetch results, and anomalies.
   - Added `.gitkeep` files to `data/processed`, `notebooks`, `sql`, `dashboard`, and `reports`.
+- **Day 2 (2026-12-30):**
+  - Created and ran `data_cleaning.py` to clean all 10 core CSVs into `data/processed/` (`nav_history.csv` expanded from 46,000 to 64,320 rows via daily holiday/weekend forward-fill; `investor_transactions.csv` standardized to `SIP`/`Lumpsum`/`Redemption` with `kyc_status` enums `['Pending', 'Verified']`; `scheme_performance.csv` validated for numeric returns and `expense_ratio_pct` in `[0.1, 2.5]`; preserved 12 expected nulls in `monthly_sip_inflows.csv`).
+  - Created `sql/schema.sql` with `PRAGMA foreign_keys = ON;` defining the 6 star-schema tables (`dim_fund`, `dim_date`, `fact_nav`, `fact_transactions`, `fact_performance`, `fact_aum`) plus 5 supplementary industry/benchmark tables.
+  - Created and ran `load_sqlite.py` to populate `bluestock_mf.db` via SQLAlchemy and verify 100% row-count parity across all 11 tables.
+  - Created and verified `sql/queries.sql` with 10 executable analytical SQLite queries against `bluestock_mf.db`.
+  - Created `data_dictionary.md` documenting all 10 cleaned datasets and 6 star-schema tables.
 
