@@ -21,4 +21,8 @@ Mutual fund analytics internship project with structured raw/processed data, SQL
   - Created and ran `load_sqlite.py` to populate `bluestock_mf.db` via SQLAlchemy and verify 100% row-count parity across all 11 tables.
   - Created and verified `sql/queries.sql` with 10 executable analytical SQLite queries against `bluestock_mf.db`.
   - Created `data_dictionary.md` documenting all 10 cleaned datasets and 6 star-schema tables.
+- **Day 3 (2026-12-30):**
+  - Created and executed `notebooks/Performance_Analytics.ipynb` via `jupyter nbconvert --execute` with all outputs rendered.
+  - Computed daily returns (noting expected 0-return forward-filled weekend/holiday days), 1Y/3Y/5Y CAGRs (flagging 5Y as `N/A (<5Y: 4.40Y)`), Sharpe & Sortino ratios (`Rf = 6.5%`), OLS Alpha & Beta vs. `NIFTY100`, Maximum Drawdown with peak/trough dates, and a 0–100 Composite Fund Scorecard across all 40 schemes.
+  - Exported `data/processed/alpha_beta.csv` (40 x 13), `data/processed/fund_scorecard.csv` (40 x 27), and `reports/benchmark_comparison_3yr.png` (top 5 funds vs. `NIFTY50` and `NIFTY100`, plus annualized tracking error).
 
